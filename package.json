@@ -44,11 +44,26 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint && tsc --noEmit && prettier --check .",
-    "test": "jest",
-    "format": "prettier --write ."
+    "test": "jest --coverage",
+    "format": "prettier --write .",
+    "build:web": "expo export --platform web",
+    "verify": "npm run lint && npm test && npm run build:web"
   },
   "private": true,
   "jest": {
-    "preset": "jest-expo"
+    "preset": "jest-expo",
+    "collectCoverageFrom": [
+      "src/**/*.{ts,tsx}",
+      "!src/app/**",
+      "!**/*.test.{ts,tsx}"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 100,
+        "functions": 100,
+        "lines": 100,
+        "statements": 100
+      }
+    }
   }
 }
