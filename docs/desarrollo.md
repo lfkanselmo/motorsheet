@@ -12,9 +12,10 @@
 ## Trabajo con Expo
 
 - `ios/` y `android/` se generan (Continuous Native Generation) y no se versionan ni se editan a mano: la configuración nativa va en `app.json` y en config plugins.
-- Expo Go solo incluye sus módulos nativos; tras añadir una librería con código nativo hace falta un development build (`npx expo run:ios|android` o `eas build --profile development`).
+- Expo Go solo incluye sus módulos nativos; tras añadir una librería con código nativo hace falta un development build (`npx expo run:ios|android` o `npx eas-cli@latest build --profile development`).
 - Se prefieren los módulos recomendados de Expo a librerías de terceros.
-- Antes de cambiar una API de Expo, se consulta la documentación de la versión del SDK en uso (`https://docs.expo.dev/versions/v<mayor>.0.0/`).
+- Antes de escribir código que use APIs de Expo, EAS o React Native, se consulta la documentación de la versión del SDK en uso (`https://docs.expo.dev/versions/v<mayor>.0.0/`) y, para lo demás, el índice `https://docs.expo.dev/llms.txt`.
+- Diagnóstico de dependencias: `npx expo-doctor`; versiones incompatibles: `npx expo install --fix`.
 - Compilación, firma y actualizaciones OTA con EAS (`npx eas-cli@latest build|submit|update`).
 
 ## Cobertura
