@@ -42,8 +42,10 @@ example
 /ios
 /android
 
-# Claude Code
-.claude/settings.local.json
+# Configuración local, nunca versionada
+CLAUDE.md
+AGENTS.md
+.claude/
 
 # Cobertura
 coverage/
