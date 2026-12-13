@@ -18,4 +18,5 @@ El ADR 0001 elige Supabase como backend para que web y móvil compartan datos. T
 
 - **A favor:** la app es usable desde ya, sin cuentas ni servidores; el puerto queda probado antes de conectar el backend.
 - **En contra:** web y móvil **no comparten datos** hasta Supabase, y los datos se pierden si se borran los datos del navegador o se desinstala la app.
+- La placa única solo está garantizada dentro de un proceso (cola de registros en `registerVehicle`). Con Supabase pasará a ser una restricción `UNIQUE (user_id, plate)` en la base de datos, y el error `duplicatePlate` deberá derivarse de la violación de esa restricción.
 - Este ADR queda **reemplazado** cuando se acepte el ADR que conecte Supabase.
