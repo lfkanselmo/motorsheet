@@ -9,6 +9,14 @@
 
 `npm run lint` ejecuta ESLint (config de Expo), `tsc --noEmit` y `prettier --check`. `npm test` mide la cobertura y falla por debajo del umbral. `npm run verify` ejecuta lint, pruebas con cobertura y la compilación web (`expo export`). Node.js se gestiona con `fnm` (versión LTS por defecto). Los paquetes se instalan con `npx expo install <paquete>`, que resuelve versiones compatibles con el SDK.
 
+## Trabajo con Expo
+
+- `ios/` y `android/` se generan (Continuous Native Generation) y no se versionan ni se editan a mano: la configuración nativa va en `app.json` y en config plugins.
+- Expo Go solo incluye sus módulos nativos; tras añadir una librería con código nativo hace falta un development build (`npx expo run:ios|android` o `eas build --profile development`).
+- Se prefieren los módulos recomendados de Expo a librerías de terceros.
+- Antes de cambiar una API de Expo, se consulta la documentación de la versión del SDK en uso (`https://docs.expo.dev/versions/v<mayor>.0.0/`).
+- Compilación, firma y actualizaciones OTA con EAS (`npx eas-cli@latest build|submit|update`).
+
 ## Cobertura
 
 - Umbral: 100 % global (líneas, ramas, funciones, sentencias), configurado en `package.json` (`jest.coverageThreshold`).

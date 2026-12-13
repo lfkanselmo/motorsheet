@@ -1,6 +1,6 @@
 # Arquitectura
 
-Hexagonal ligera en un único paquete Expo (iOS, Android y web). Decisión y stack completos en `docs/decisiones/0001-stack-tecnologico.md`; persistencia local provisional (AsyncStorage) hasta tener Supabase en `0002-persistencia-local-provisional.md`.
+Hexagonal ligera en un único paquete Expo (iOS, Android y web). Decisión y stack completos en [0001 · Stack tecnológico](decisiones/0001-stack-tecnologico.md); persistencia local provisional (AsyncStorage) hasta tener Supabase en [0002 · Persistencia local provisional](decisiones/0002-persistencia-local-provisional.md).
 
 ```
 src/domain/          entidades, objetos de valor y reglas puras (sin React, Expo ni Supabase)
